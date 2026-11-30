@@ -17,8 +17,9 @@
 <link rel="preload" href="fonts/tiktok-sans-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script>
-(function(){var q=new URLSearchParams(location.search),m=q.get('motion');
-var on=m!==null?m!=='0':!matchMedia('(prefers-reduced-motion: reduce)').matches;
+(function(){var q=new URLSearchParams(location.search),m=q.get('motion'),s=null;
+try{s=localStorage.getItem('motion')}catch(e){}
+var on=m!==null?m!=='0':s==='1'||!matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(on)document.documentElement.classList.add('motion')})();
 </script>
 </head>
@@ -27,74 +28,98 @@ if(on)document.documentElement.classList.add('motion')})();
 
 <header class="top">
   <a class="brand" href="#start" translate="no">Ana Silè</a>
-  <p class="alt" aria-hidden="true"><span id="altNum">2738</span> м</p>
   <a class="btn btn-s" href="#anketa">Хотим поехать</a>
 </header>
-
-<div class="tape" aria-hidden="true"><div class="tape-in" id="tape"></div><i></i></div>
+<button class="btn btn-s motion-on" id="motionOn" type="button" hidden>Включить анимацию</button>
 
 <main id="main">
 
-<section class="hero" id="start" data-alt="2738">
-  <picture class="layer"><source media="(max-width:700px)" srcset="img/hero-1400.webp"><img src="img/hero-2400.webp" alt="Вершина Гранд-Касс, вид с верхней части Куршевеля" width="2400" height="1800" fetchpriority="high"></picture>
-  <div class="num-wrap" id="numWrap" aria-hidden="true"><span class="num" id="num">1850</span></div>
-  <picture class="layer front"><source media="(max-width:700px)" srcset="img/hero-front-1400.webp"><img src="img/hero-front-2400.webp" alt="" width="2400" height="1800"></picture>
-  <div class="hero-text">
+<div class="film" id="start">
+<div class="stage" id="stage">
+
+  <div class="sky air" id="sky"></div>
+
+  <section class="sc heli" id="heli">
+    <div class="ph" id="ph"><video class="v" data-v="heli" poster="video/heli.webp" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
+    <div class="shade"></div>
+    <div class="txt">
+      <h2><span class="l"><span>Вертолёт,</span></span> <span class="l"><span>горы и&nbsp;вы вдвоём</span></span></h2>
+      <p class="f">Вертолёты есть в&nbsp;программе. С&nbsp;воздуха горы совсем другие, особенно вдвоём.</p>
+    </div>
+  </section>
+
+  <canvas class="digits" id="digits" aria-hidden="true"></canvas>
+  <picture class="sky peak" id="peak"><source media="(max-width:700px)" srcset="img/hero-front-1400.webp"><img src="img/hero-front-2400.webp" alt="Вершина Гранд-Касс, вид с верхней части Куршевеля" width="2400" height="1800" fetchpriority="high"></picture>
+  <div class="hero-text" id="heroText">
     <p class="invite" id="invite" hidden></p>
     <h1>Неделя в&nbsp;Куршевеле для&nbsp;шести пар</h1>
     <p class="lead">С&nbsp;18 по&nbsp;24&nbsp;января: вертолёты, красивые ужины, катание и&nbsp;танцы на&nbsp;столах.</p>
     <a class="btn" href="#anketa">Хотим поехать</a>
   </div>
-</section>
 
-<div class="descent">
-  <section class="scene s1" data-alt="2738">
-    <picture class="bg"><source media="(max-width:700px)" srcset="img/saulire-1100.webp"><img src="img/saulire-2000.webp" alt="Верхняя станция канатной дороги Saulire над склонами Куршевеля" width="2000" height="1500" loading="lazy"></picture>
-    <div class="scene-text">
-      <p class="mark">2738&nbsp;м, верхняя точка Куршевеля</p>
-      <h2>Днём вы на&nbsp;склоне</h2>
-      <p>Отсюда начинаются Три&nbsp;Долины: 600&nbsp;километров связанных трасс. За&nbsp;неделю одну и&nbsp;ту&nbsp;же можно ни&nbsp;разу не&nbsp;повторить.</p>
+  <section class="sc terrace" id="terrace">
+    <video class="v" data-v="terrace" poster="video/terrace.webp" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+    <div class="shade"></div>
+    <div class="txt">
+      <h2><span class="l"><span>Одни</span></span> <span class="l"><span>с&nbsp;бокалом</span></span> <span class="l"><span>на&nbsp;солнце</span></span></h2>
+      <p class="f">У&nbsp;нас даже те, кто не&nbsp;катается, отлично проводят время.</p>
     </div>
   </section>
 
-  <section class="scene s2" data-alt="2008">
-    <picture class="bg"><source media="(max-width:700px)" srcset="img/altiport-1100.webp"><img src="img/altiport-2000.webp" alt="Горный аэродром Куршевеля: короткая взлётная полоса на заснеженном склоне" width="2000" height="1506" loading="lazy"></picture>
-    <div class="scene-text">
-      <p class="mark">2008&nbsp;м, альтипорт</p>
-      <h2>Вертолёты тоже будут</h2>
-      <p>На&nbsp;фото горный аэродром Куршевеля. Полоса длиной около полукилометра идёт прямо в&nbsp;гору, и&nbsp;с&nbsp;воздуха все эти склоны выглядят совсем по-другому.</p>
+  <section class="sc ski" id="ski">
+    <video class="v" data-v="ski" poster="video/ski.webp" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+    <div class="txt">
+      <h2><span class="l"><span>Другие</span></span> <span class="l"><span>вдвоём</span></span> <span class="l"><span>на&nbsp;склоне</span></span></h2>
+      <p class="f">Три&nbsp;Долины, 600&nbsp;километров связанных трасс. Хватит на&nbsp;всю неделю.</p>
     </div>
   </section>
 
-  <section class="scene s3" data-alt="1850">
-    <picture class="bg"><source media="(max-width:700px)" srcset="img/terrasse-1100.webp"><img src="img/terrasse-2000.webp" alt="Террасы ресторанов в центре Куршевеля 1850 в солнечный полдень" width="2000" height="1500" loading="lazy"></picture>
-    <div class="scene-text">
-      <p class="mark">Куршевель&nbsp;1850</p>
-      <h2>Не&nbsp;катаетесь? Вам к&nbsp;нам</h2>
-      <p>У&nbsp;нас даже те, кто не&nbsp;катается, отлично проводят время. Лыжи здесь по&nbsp;желанию, а&nbsp;за&nbsp;ужином собираются все.</p>
+  <div class="snow" id="snow"><canvas id="tracks" aria-hidden="true"></canvas></div>
+  <div id="seats" aria-hidden="true"></div>
+
+  <section class="sc dinner" id="dinner">
+    <video class="v" data-v="dinner" poster="video/dinner.webp" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+    <div class="shade"></div>
+    <div class="cover" id="cover"></div>
+    <div class="arch-text" id="archText"><h2>К&nbsp;ужину съезжаются все&nbsp;шесть&nbsp;пар</h2></div>
+    <div class="txt">
+      <h2><span class="l"><span>И&nbsp;отдохнуть весело,</span></span> <span class="l"><span>и&nbsp;бизнес за&nbsp;бокалом</span></span> <span class="l"><span>вина обсудить</span></span></h2>
     </div>
   </section>
+
+  <section class="sc dance" id="dance">
+    <video class="v" data-v="dance" poster="video/dance.webp" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+    <div class="shade"></div>
+    <div class="txt">
+      <p class="meters"><span id="meters">1850,75</span>&nbsp;м</p>
+      <p class="f">Куршевель плюс высота стола. Примерно здесь заканчивается ужин и&nbsp;начинаются танцы.</p>
+    </div>
+  </section>
+
+  <canvas class="fx" id="fx" aria-hidden="true"></canvas>
+</div>
 </div>
 
-<section class="table" id="table" data-alt="1850" aria-label="Шесть пар за одним столом">
-  <div class="table-pin">
-    <div class="night" id="night"></div>
-    <canvas id="tracks" aria-hidden="true"></canvas>
-    <div class="arch" id="arch"><div class="arch-rose" id="archRose"></div></div>
-    <div id="seats" aria-hidden="true"></div>
-    <div class="stages" id="stages">
-      <div class="stage"><h2>Шесть пар съезжаются к&nbsp;одному столу</h2></div>
-      <div class="stage"><h2>Здесь и&nbsp;отдохнуть весело, и&nbsp;бизнес за&nbsp;бокалом вина обсудить</h2></div>
-      <div class="stage last"><p class="meters"><span id="meters">1850,75</span>&nbsp;м</p><p>Куршевель плюс высота стола. Примерно здесь заканчивается ужин и&nbsp;начинаются танцы.</p></div>
+<section class="place" id="place" aria-label="Настоящий Куршевель">
+  <div class="place-pin">
+    <div class="place-head">
+      <h2>А&nbsp;это сам Куршевель</h2>
+      <p>Сцены выше созданы с&nbsp;помощью ИИ, чтобы передать настроение недели. Здесь настоящие фото курорта.</p>
+      <p class="alt-big" aria-hidden="true"><span id="altNum">2738</span>&nbsp;м</p>
+    </div>
+    <div class="rail" id="rail">
+      <figure><div><img src="img/saulire-2000.webp" srcset="img/saulire-1100.webp 1100w, img/saulire-2000.webp 2000w" sizes="(max-width:800px) 84vw, 62vw" alt="Верхняя станция канатной дороги Saulire над склонами Куршевеля" width="2000" height="1500" loading="lazy"></div><figcaption><b>2738&nbsp;м.</b> Верхняя точка курорта, отсюда уходят трассы Трёх&nbsp;Долин.</figcaption></figure>
+      <figure><div><img src="img/altiport-2000.webp" srcset="img/altiport-1100.webp 1100w, img/altiport-2000.webp 2000w" sizes="(max-width:800px) 84vw, 62vw" alt="Горный аэродром Куршевеля: короткая взлётная полоса на заснеженном склоне" width="2000" height="1506" loading="lazy" class="cool"></div><figcaption><b>2008&nbsp;м.</b> Горный аэродром. Полоса длиной около полукилометра идёт прямо в&nbsp;гору.</figcaption></figure>
+      <figure><div><img src="img/terrasse-2000.webp" srcset="img/terrasse-1100.webp 1100w, img/terrasse-2000.webp 2000w" sizes="(max-width:800px) 84vw, 62vw" alt="Террасы ресторанов в центре Куршевеля 1850 в солнечный полдень" width="2000" height="1500" loading="lazy"></div><figcaption><b>Куршевель&nbsp;1850.</b> Террасы в&nbsp;центре, ясный зимний день.</figcaption></figure>
     </div>
   </div>
 </section>
 
-<section class="ana" data-alt="1850.75">
-  <figure class="ana-main"><img src="img/ana-puglia.webp" alt="Ana Silè в Апулии" width="1200" height="1600" loading="lazy"><figcaption>Апулия, июнь&nbsp;2026</figcaption></figure>
+<section class="ana">
+  <figure class="ana-main"><img id="anaImg" src="img/ana-puglia.webp" alt="Ana Silè в Апулии" width="1200" height="1600" loading="lazy"><figcaption>Апулия, июнь&nbsp;2026</figcaption></figure>
   <div class="ana-text">
     <h2>Компанию собираю я</h2>
-    <p class="quote">Этим летом я&nbsp;собрала классную компанию на&nbsp;юге Италии. Теперь захотелось повторить, только в&nbsp;горах.</p>
+    <p class="quote" id="quote">Этим летом я&nbsp;собрала классную компанию на&nbsp;юге Италии. Теперь захотелось повторить, только в&nbsp;горах.</p>
     <p>Меня зовут Ана. Я&nbsp;больше четырёх лет живу на&nbsp;юге Италии, работаю маркетологом, веду свои проекты и&nbsp;собираю авторские путешествия.</p>
     <p>С&nbsp;каждой парой я&nbsp;сначала знакомлюсь лично. Нам потом неделю ужинать за&nbsp;одним столом, поэтому хочу, чтобы всем было друг с&nbsp;другом интересно.</p>
     <img class="ana-red" src="img/ana-red.webp" alt="Ana Silè в вечернем платье на красной дорожке" width="640" height="640" loading="lazy">
@@ -108,9 +133,15 @@ if(on)document.documentElement.classList.add('motion')})();
     <li><h3>Мы созваниваемся</h3><p>Знакомимся, и&nbsp;я&nbsp;рассказываю про проживание, вертолёты, ужины и&nbsp;планы на&nbsp;каждый день.</p></li>
     <li><h3>Вы читаете условия</h3><p>До&nbsp;оплаты получаете письменно программу, полный список того, что&nbsp;входит, и&nbsp;правила отмены. Потом решаете.</p></li>
   </ol>
-  <div class="price">
+</section>
+
+<section class="price" id="price">
+  <picture><source media="(max-width:700px)" srcset="img/dusk-1100.webp"><img src="img/dusk-2000.webp" alt="Вечер на склонах Куршевеля: розовые облака и заснеженные ели" width="2000" height="1477" loading="lazy" id="duskImg"></picture>
+  <canvas class="fx" id="fx2" aria-hidden="true"></canvas>
+  <div class="price-in">
+    <p>С&nbsp;18 по&nbsp;24&nbsp;января 2027&nbsp;года. Шесть&nbsp;ночей, шесть&nbsp;пар за&nbsp;одним столом.</p>
     <p class="sum">15&nbsp;000&nbsp;€ <span>за&nbsp;пару</span></p>
-    <p>С&nbsp;18 по&nbsp;24&nbsp;января 2027&nbsp;года, с&nbsp;понедельника по&nbsp;воскресенье. Шесть ночей, шесть пар.</p>
+    <a class="btn" href="#anketa">Хотим поехать</a>
   </div>
 </section>
 
@@ -170,14 +201,16 @@ if(on)document.documentElement.classList.add('motion')})();
 <footer>
   <div class="foot-l"><p class="foot-b">Куршевель&nbsp;1850, <span>18–24&nbsp;января</span></p>
   <a href="https://www.threads.com/@anasile___" target="_blank" rel="noopener" translate="no">Ana Silè в&nbsp;Threads</a></div>
-  <details class="credits"><summary>Авторы фотографий</summary>
+  <details class="credits"><summary>Фото и&nbsp;видео</summary>
     <p>Снимки Куршевеля: Florian Pépellin, Wikimedia Commons, лицензия <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ru" target="_blank" rel="noopener">CC&nbsp;BY-SA&nbsp;4.0</a>. Фото уменьшены и&nbsp;кадрированы, на&nbsp;первом экране гора отделена от&nbsp;неба. Изменённые версии доступны по&nbsp;той&nbsp;же лицензии. Исходники:
     <a href="https://commons.wikimedia.org/wiki/File:Grande_Casse_vue_du_haut_de_Courchevel_(d%C3%A9cembre_2019).JPG" target="_blank" rel="noopener">Гранд-Касс</a>,
     <a href="https://commons.wikimedia.org/wiki/File:La_Saulire_et_ses_remont%C3%A9es_%C3%A0_Courchevel_(d%C3%A9cembre_2019).JPG" target="_blank" rel="noopener">Saulire</a>,
     <a href="https://commons.wikimedia.org/wiki/File:Altiport_de_Courchevel_depuis_Bellec%C3%B4te_en_hiver_(f%C3%A9vrier_2024).JPG" target="_blank" rel="noopener">альтипорт</a>,
-    <a href="https://commons.wikimedia.org/wiki/File:Restaurants_de_Courchevel_1850_%C3%A0_midi_(d%C3%A9cembre_2019).JPG" target="_blank" rel="noopener">террасы</a>. На&nbsp;фото курорт, а&nbsp;места из&nbsp;программы Ана показывает лично. Портреты из&nbsp;Threads Ana&nbsp;Silè.</p>
+    <a href="https://commons.wikimedia.org/wiki/File:Restaurants_de_Courchevel_1850_%C3%A0_midi_(d%C3%A9cembre_2019).JPG" target="_blank" rel="noopener">террасы</a>,
+    <a href="https://commons.wikimedia.org/wiki/File:Fin_de_journ%C3%A9e_sur_les_pistes_de_Courchevel_en_d%C3%A9cembre_(2019).JPG" target="_blank" rel="noopener">вечер на&nbsp;склоне</a> (цвет изменён). Видеосцены созданы с&nbsp;помощью ИИ: люди и&nbsp;места на&nbsp;них вымышлены. Проживание и&nbsp;рестораны из&nbsp;программы Ана показывает лично. Портреты из&nbsp;Threads Ana&nbsp;Silè.</p>
   </details>
 </footer>
+<script src="digits.js" defer></script>
 <script src="app.js" defer></script>
 </body>
 </html>
