@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Именное приглашение в Куршевель</title>
+<meta name="theme-color" content="#4b0e20">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<style>body{background:var(--wine)}.anketa{min-height:100svh;align-content:center}.out{margin-top:8px}</style>
+</head>
+<body>
+<main class="anketa">
+  <div class="anketa-head">
+    <h1>Именное приглашение</h1>
+    <p>Впишите имена пары. Сайт по этой ссылке откроется с их именами на первом экране.</p>
+    <p>Если пару советует партнёр, впишите и его. Имя попадёт в сообщение Ане, и будет видно, кто привёл гостей.</p>
+  </div>
+  <form id="f">
+    <div class="field"><label for="d">Кого зовём</label><input id="d" maxlength="60" autocomplete="off" placeholder="Мария и Андрей…" required></div>
+    <div class="field"><label for="o">Кто советует <small>по желанию</small></label><input id="o" maxlength="60" autocomplete="off" placeholder="Имя партнёра…"></div>
+    <div class="field out"><label for="r">Ссылка</label><textarea id="r" rows="4" readonly placeholder="Появится, когда впишете имена…"></textarea></div>
+    <button class="btn" type="submit">Скопировать ссылку</button>
+    <p class="hint" id="h" aria-live="polite"></p>
+  </form>
+</main>
+<script>
+(function(){var $=function(i){return document.getElementById(i)};
+function make(){var d=$('d').value.trim(),o=$('o').value.trim();if(!d){$('r').value='';return ''}
+var u=new URL('../',location.href);u.search='';u.hash='';u.searchParams.set('dlya',d);if(o)u.searchParams.set('ot',o);return $('r').value=u.href}
+['d','o'].forEach(function(i){$(i).addEventListener('input',function(){$('h').textContent='';make()})});
+$('f').addEventListener('submit',function(e){e.preventDefault();var t=make();
+if(!t){$('d').focus();$('h').textContent='Сначала впишите имена пары.';return}
+function fail(){$('r').focus();$('r').select();$('h').textContent='Не скопировалось. Ссылка выделена, скопируйте её вручную.'}
+navigator.clipboard?navigator.clipboard.writeText(t).then(function(){$('h').textContent='Ссылка скопирована.'},fail):fail()})})();
+</script>
+</body>
+</html>

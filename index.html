@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Куршевель 1850 для шести пар, 18–24 января 2027. Ana Silè</title>
+<meta name="description" content="Авторская неделя Ana Silè в Куршевеле 1850: вертолёты, красивые ужины, катание и танцы на столах. С 18 по 24 января 2027, шесть пар.">
+<meta name="theme-color" content="#2f74b8">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Неделя в Куршевеле для шести пар">
+<meta property="og:description" content="18–24 января 2027. Вертолёты, красивые ужины, катание и танцы на столах.">
+<meta property="og:image" content="https://shumniyvlad-cell.github.io/courchevel-1850/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/tiktok-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/tiktok-sans-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>
+(function(){var q=new URLSearchParams(location.search),m=q.get('motion');
+var on=m!==null?m!=='0':!matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(on)document.documentElement.classList.add('motion')})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+
+<header class="top">
+  <a class="brand" href="#start" translate="no">Ana Silè</a>
+  <p class="alt" aria-hidden="true"><span id="altNum">2738</span> м</p>
+  <a class="btn btn-s" href="#anketa">Хотим поехать</a>
+</header>
+
+<div class="tape" aria-hidden="true"><div class="tape-in" id="tape"></div><i></i></div>
+
+<main id="main">
+
+<section class="hero" id="start" data-alt="2738">
+  <picture class="layer"><source media="(max-width:700px)" srcset="img/hero-1400.webp"><img src="img/hero-2400.webp" alt="Вершина Гранд-Касс, вид с верхней части Куршевеля" width="2400" height="1800" fetchpriority="high"></picture>
+  <div class="num-wrap" id="numWrap" aria-hidden="true"><span class="num" id="num">1850</span></div>
+  <picture class="layer front"><source media="(max-width:700px)" srcset="img/hero-front-1400.webp"><img src="img/hero-front-2400.webp" alt="" width="2400" height="1800"></picture>
+  <div class="hero-text">
+    <p class="invite" id="invite" hidden></p>
+    <h1>Неделя в&nbsp;Куршевеле для&nbsp;шести пар</h1>
+    <p class="lead">С&nbsp;18 по&nbsp;24&nbsp;января: вертолёты, красивые ужины, катание и&nbsp;танцы на&nbsp;столах.</p>
+    <a class="btn" href="#anketa">Хотим поехать</a>
+  </div>
+</section>
+
+<div class="descent">
+  <section class="scene s1" data-alt="2738">
+    <picture class="bg"><source media="(max-width:700px)" srcset="img/saulire-1100.webp"><img src="img/saulire-2000.webp" alt="Верхняя станция канатной дороги Saulire над склонами Куршевеля" width="2000" height="1500" loading="lazy"></picture>
+    <div class="scene-text">
+      <p class="mark">2738&nbsp;м, верхняя точка Куршевеля</p>
+      <h2>Днём вы на&nbsp;склоне</h2>
+      <p>Отсюда начинаются Три&nbsp;Долины: 600&nbsp;километров связанных трасс. За&nbsp;неделю одну и&nbsp;ту&nbsp;же можно ни&nbsp;разу не&nbsp;повторить.</p>
+    </div>
+  </section>
+
+  <section class="scene s2" data-alt="2008">
+    <picture class="bg"><source media="(max-width:700px)" srcset="img/altiport-1100.webp"><img src="img/altiport-2000.webp" alt="Горный аэродром Куршевеля: короткая взлётная полоса на заснеженном склоне" width="2000" height="1506" loading="lazy"></picture>
+    <div class="scene-text">
+      <p class="mark">2008&nbsp;м, альтипорт</p>
+      <h2>Вертолёты тоже будут</h2>
+      <p>На&nbsp;фото горный аэродром Куршевеля. Полоса длиной около полукилометра идёт прямо в&nbsp;гору, и&nbsp;с&nbsp;воздуха все эти склоны выглядят совсем по-другому.</p>
+    </div>
+  </section>
+
+  <section class="scene s3" data-alt="1850">
+    <picture class="bg"><source media="(max-width:700px)" srcset="img/terrasse-1100.webp"><img src="img/terrasse-2000.webp" alt="Террасы ресторанов в центре Куршевеля 1850 в солнечный полдень" width="2000" height="1500" loading="lazy"></picture>
+    <div class="scene-text">
+      <p class="mark">Куршевель&nbsp;1850</p>
+      <h2>Не&nbsp;катаетесь? Вам к&nbsp;нам</h2>
+      <p>У&nbsp;нас даже те, кто не&nbsp;катается, отлично проводят время. Лыжи здесь по&nbsp;желанию, а&nbsp;за&nbsp;ужином собираются все.</p>
+    </div>
+  </section>
+</div>
+
+<section class="table" id="table" data-alt="1850" aria-label="Шесть пар за одним столом">
+  <div class="table-pin">
+    <div class="night" id="night"></div>
+    <canvas id="tracks" aria-hidden="true"></canvas>
+    <div class="arch" id="arch"><div class="arch-rose" id="archRose"></div></div>
+    <div id="seats" aria-hidden="true"></div>
+    <div class="stages" id="stages">
+      <div class="stage"><h2>Шесть пар съезжаются к&nbsp;одному столу</h2></div>
+      <div class="stage"><h2>Здесь и&nbsp;отдохнуть весело, и&nbsp;бизнес за&nbsp;бокалом вина обсудить</h2></div>
+      <div class="stage last"><p class="meters"><span id="meters">1850,75</span>&nbsp;м</p><p>Куршевель плюс высота стола. Примерно здесь заканчивается ужин и&nbsp;начинаются танцы.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ana" data-alt="1850.75">
+  <figure class="ana-main"><img src="img/ana-puglia.webp" alt="Ana Silè в Апулии" width="1200" height="1600" loading="lazy"><figcaption>Апулия, июнь&nbsp;2026</figcaption></figure>
+  <div class="ana-text">
+    <h2>Компанию собираю я</h2>
+    <p class="quote">Этим летом я&nbsp;собрала классную компанию на&nbsp;юге Италии. Теперь захотелось повторить, только в&nbsp;горах.</p>
+    <p>Меня зовут Ана. Я&nbsp;больше четырёх лет живу на&nbsp;юге Италии, работаю маркетологом, веду свои проекты и&nbsp;собираю авторские путешествия.</p>
+    <p>С&nbsp;каждой парой я&nbsp;сначала знакомлюсь лично. Нам потом неделю ужинать за&nbsp;одним столом, поэтому хочу, чтобы всем было друг с&nbsp;другом интересно.</p>
+    <img class="ana-red" src="img/ana-red.webp" alt="Ana Silè в вечернем платье на красной дорожке" width="640" height="640" loading="lazy">
+  </div>
+</section>
+
+<section class="join" id="kak">
+  <h2>Как поехать</h2>
+  <ol class="steps">
+    <li><h3>Вы пишете мне</h3><p>Кто вы, откуда летите и&nbsp;катаетесь&nbsp;ли. Анкета ниже, она на&nbsp;минуту.</p></li>
+    <li><h3>Мы созваниваемся</h3><p>Знакомимся, и&nbsp;я&nbsp;рассказываю про проживание, вертолёты, ужины и&nbsp;планы на&nbsp;каждый день.</p></li>
+    <li><h3>Вы читаете условия</h3><p>До&nbsp;оплаты получаете письменно программу, полный список того, что&nbsp;входит, и&nbsp;правила отмены. Потом решаете.</p></li>
+  </ol>
+  <div class="price">
+    <p class="sum">15&nbsp;000&nbsp;€ <span>за&nbsp;пару</span></p>
+    <p>С&nbsp;18 по&nbsp;24&nbsp;января 2027&nbsp;года, с&nbsp;понедельника по&nbsp;воскресенье. Шесть ночей, шесть пар.</p>
+  </div>
+</section>
+
+<section class="anketa" id="anketa">
+  <div class="anketa-head">
+    <h2>Расскажите о&nbsp;себе</h2>
+    <p>Из&nbsp;ответов соберётся сообщение. Вы отправите его мне сами, сайт ничего не&nbsp;сохраняет.</p>
+  </div>
+  <form id="form" novalidate>
+    <div class="field">
+      <label for="names">Как вас зовут</label>
+      <input id="names" name="names" autocomplete="off" maxlength="80" placeholder="Например, Мария и Андрей…" required aria-describedby="names-err">
+      <p class="err" id="names-err" role="alert"></p>
+    </div>
+    <div class="field">
+      <label for="city">Откуда полетите</label>
+      <input id="city" name="city" autocomplete="off" maxlength="80" placeholder="Город или страна…" required aria-describedby="city-err">
+      <p class="err" id="city-err" role="alert"></p>
+    </div>
+    <fieldset class="field">
+      <legend>Катаетесь?</legend>
+      <div class="chips">
+        <label><input type="radio" name="ski" value="катаемся оба" checked><span>Оба</span></label>
+        <label><input type="radio" name="ski" value="катается один из нас"><span>Один из&nbsp;нас</span></label>
+        <label><input type="radio" name="ski" value="не катаемся"><span>Не&nbsp;катаемся</span></label>
+      </div>
+    </fieldset>
+    <div class="field">
+      <label for="about">Чем занимаетесь <small>по желанию</small></label>
+      <textarea id="about" name="about" rows="3" maxlength="400" placeholder="Пара слов, чтобы было о чём начать разговор…"></textarea>
+    </div>
+    <button class="btn" type="submit">Собрать сообщение</button>
+  </form>
+  <div class="ready" id="ready" hidden tabindex="-1" aria-labelledby="readyT">
+    <h3 id="readyT">Готово, осталось отправить</h3>
+    <label class="vh" for="msg">Текст сообщения</label>
+    <textarea id="msg" rows="8" readonly></textarea>
+    <div class="ready-btns">
+      <a class="btn" id="send" target="_blank" rel="noopener">Открыть переписку</a>
+      <button class="link" type="button" id="back">Исправить ответы</button>
+    </div>
+    <p class="hint" id="hint" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="faq">
+  <h2>Что обычно спрашивают</h2>
+  <div class="qa">
+    <details><summary>Мы не&nbsp;катаемся. Нам будет чем заняться?</summary><p>Да. Отметьте это в&nbsp;анкете, и&nbsp;на&nbsp;созвоне расскажу, как&nbsp;устроены дни для тех, кто без лыж.</p></details>
+    <details><summary>Что входит в&nbsp;стоимость?</summary><p>Полный список расскажу на&nbsp;созвоне и&nbsp;пришлю письменно до&nbsp;оплаты, чтобы вы спокойно всё прочитали.</p></details>
+    <details><summary>Нужна&nbsp;ли виза?</summary><p>Франция входит в&nbsp;Шенген. Если вам нужна виза и&nbsp;её&nbsp;пока нет, напишите об&nbsp;этом сразу: до&nbsp;18&nbsp;января мало времени, сначала проверим, успеваете&nbsp;ли вы.</p></details>
+    <details><summary>А&nbsp;если для вертолёта не&nbsp;будет погоды?</summary><p>В&nbsp;горах полёты всегда зависят от&nbsp;погоды. Что делаем в&nbsp;такой день, будет написано в&nbsp;условиях.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="foot-l"><p class="foot-b">Куршевель&nbsp;1850, <span>18–24&nbsp;января</span></p>
+  <a href="https://www.threads.com/@anasile___" target="_blank" rel="noopener" translate="no">Ana Silè в&nbsp;Threads</a></div>
+  <details class="credits"><summary>Авторы фотографий</summary>
+    <p>Снимки Куршевеля: Florian Pépellin, Wikimedia Commons, лицензия <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ru" target="_blank" rel="noopener">CC&nbsp;BY-SA&nbsp;4.0</a>. Фото уменьшены и&nbsp;кадрированы, на&nbsp;первом экране гора отделена от&nbsp;неба. Изменённые версии доступны по&nbsp;той&nbsp;же лицензии. Исходники:
+    <a href="https://commons.wikimedia.org/wiki/File:Grande_Casse_vue_du_haut_de_Courchevel_(d%C3%A9cembre_2019).JPG" target="_blank" rel="noopener">Гранд-Касс</a>,
+    <a href="https://commons.wikimedia.org/wiki/File:La_Saulire_et_ses_remont%C3%A9es_%C3%A0_Courchevel_(d%C3%A9cembre_2019).JPG" target="_blank" rel="noopener">Saulire</a>,
+    <a href="https://commons.wikimedia.org/wiki/File:Altiport_de_Courchevel_depuis_Bellec%C3%B4te_en_hiver_(f%C3%A9vrier_2024).JPG" target="_blank" rel="noopener">альтипорт</a>,
+    <a href="https://commons.wikimedia.org/wiki/File:Restaurants_de_Courchevel_1850_%C3%A0_midi_(d%C3%A9cembre_2019).JPG" target="_blank" rel="noopener">террасы</a>. На&nbsp;фото курорт, а&nbsp;места из&nbsp;программы Ана показывает лично. Портреты из&nbsp;Threads Ana&nbsp;Silè.</p>
+  </details>
+</footer>
+<script src="app.js" defer></script>
+</body>
+</html>
